@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WATT WISE</title>
+<meta name="claude:search" content="WATT WISE energy analytics dashboard with Overview, Forecasting and Anomaly Detection screens. Dark navy interface with cyan charts, built from a Figma design with sample data.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="logo"><svg class="i"><use href="#bolt"/></svg></span><div><b>WATT WISE</b><small>ENERGY ANALYTICS</small></div></div>
+  <nav>
+    <a href="#overview"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Overview</a>
+    <a href="#forecasting"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Forecasting</a>
+    <a href="#anomalies"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Anomaly Detection</a>
+  </nav>
+  <div class="foot"><span><i class="dot"></i>Sensors Online</span><code>99.8%</code></div>
+</aside>
+<svg style="display:none"><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol></svg>
+<main>
+<header>
+  <h1 id="title">Overview</h1>
+  <div id="actions" hidden><select aria-label="Forecast range"><option>Next 24 Hours</option></select> <button class="cta" id="predict">Predict</button></div>
+  <span class="bell"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg></span>
+  <span class="avatar"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/></svg></span>
+</header>
+
+<section id="overview">
+  <div class="card m"><span class="dot c"></span>Current Demand<b>1.45<small>kW</small></b></div>
+  <div class="card m"><span class="dot y"></span>Voltage<b>238.5<small>V</small></b></div>
+  <div class="card m"><span class="dot c"></span>Total Today<b>28.4<small>kWh</small></b></div>
+  <div class="card m"><span class="dot g"></span>Status<br><br><span class="pill g">Normal</span></div>
+  <div class="card w8"><h2>Power Consumption</h2><div class="scroll"><svg viewBox="248 278 470 272" data-y="2.5 kW,2 kW,1.5 kW,1 kW,0.5 kW,0" data-g="290,44.4,285,706" data-x="00:00,03:00,06:00,08:00,10:00,12:00,14:00,16:00,18:00,21:00,24:00" data-a="286,40.7,546">
+    <path d="M281 442C300 449 320 453 338 453C350 451 355 432 368 421L398 402C408 388 418 403 430 403C442 401 448 388 461 387C478 386 492 388 506 377C517 368 528 378 540 377C555 372 565 301 574 301C582 301 585 345 595 352C603 358 615 352 626 362C645 380 668 418 689 452" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="569" cy="308" r="4" fill="#fff" stroke="#38bdf8" stroke-width="2"/></svg></div></div>
+  <div class="card w4"><h2>Appliance Breakdown</h2><div class="donut" role="img" aria-label="Kitchen 26%, HVAC 20%, Laundry 12%"></div>
+    <div class="legend"><span><i class="dot" style="--c:#00e5ff"></i>Kitchen 26%</span><span><i class="dot" style="--c:#a855f7"></i>Laundry 12%</span><span><i class="dot" style="--c:#f97316"></i>HVAC 20%</span></div></div>
+</section>
+
+<section id="forecasting">
+  <div class="card"><div class="right"><span class="pill c">Performance</span><span class="pill g">Predicting</span><span class="pill p">✦ Confidence</span></div>
+    <div class="scroll"><svg viewBox="250 142 735 278" data-y="120,100,80,60,40,20,0" data-g="157,39.2,294,964" data-x="00:00,02:00,04:00,06:00,09:00,12:00,18:00,16:00,18:00,20:00,21:00,24:00,28:00" data-a="294,55.8,414">
+      <path d="M294 340C330 352 360 362 402 356C440 348 465 312 490 289C510 265 525 255 540 255C575 255 575 294 625 294C660 294 700 273 727 255L771 227" fill="none" stroke="#00e5ff" stroke-width="2.5"/>
+      <path id="pred" d="M771 227C800 205 825 186 853 186C890 183 920 260 964 301" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="M771 157V392" stroke="#475569" stroke-dasharray="3 4"/><circle cx="727" cy="255" r="4" fill="#00e5ff"/><circle cx="865" cy="188" r="4" fill="#d8b4fe"/>
+      <text x="668" y="238" style="fill:#fff">Actual 14,820 kWh</text><text x="866" y="172" style="fill:#e9d5ff">Predicted: 14,820 kWh</text></svg></div>
+    <div class="legend"><span><i class="dot c"></i>Historical</span><span><i class="dot p"></i>Predicted</span></div></div>
+  <div class="card w6">Total Predicted Load <span class="pill g">Trends ↗</span><div class="big">14,820 kWh</div></div>
+  <div class="card w6">Peak Hour<div class="big">18:00 - 19:00</div>Predicted · 18:00 - 19:00</div>
+</section>
+
+<section id="anomalies">
+  <div class="card w9"><h2>Hourly Electric Power Consumption</h2><div class="scroll"><svg viewBox="248 150 540 222" data-y="200,150,100,50,0" data-g="170,41.7,282,782" data-x="1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20,22,23,24" data-a="282,23.4,366">
+    <path d="M282 312C300 316 320 322 345 320C370 318 385 295 395 295C415 298 410 281 425 282C440 285 436 270 443 270C450 272 453 285 461 285C473 285 480 220 485 195C490 220 492 282 503 282C508 275 515 277 525 287C535 295 538 283 563 294C575 290 585 297 595 287C603 285 610 300 618 292C623 275 627 210 632 195C638 215 640 282 658 282C665 282 670 270 678 272C686 275 690 215 695 195C700 220 703 268 714 268C724 260 728 270 735 282L750 312L782 330" fill="none" stroke="#00d0f5" stroke-width="2"/>
+    <g fill="#ff3366" stroke="#fff" stroke-width="1.5"><circle cx="485" cy="195" r="6"/><circle cx="632" cy="195" r="6"/><circle cx="695" cy="195" r="6"/></g>
+    <text x="456" y="182">Spike Detected</text><text x="590" y="182">Spike Detected</text><text x="668" y="182">Spike Detected</text></svg></div></div>
+  <div class="card w3"><h2>Status</h2><b class="r" style="color:var(--c);font-size:18px">Critical</b><p>+ is done oversize...</p><br><p>STATUS</p><p><span class="pill y">Warning</span></p><p style="margin-top:8px"><span class="pill g">Normal</span></p><br><hr style="border-color:#1e293b"><p style="margin-top:12px;font-size:12px">Threshold: &gt;180 kW<br><span style="color:#fb7185">3 Spikes Active</span></p></div>
+  <div class="card"><div class="right" style="justify-content:space-between"><h2>Detected Anomalies</h2><button class="ghost">Date Range ▾</button></div>
+    <div class="scroll"><table><thead><tr><th>TIMESTAMP<th>ACTIVE POWER (KW)<th>VOLTAGE (V)<th>STATUS</tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
